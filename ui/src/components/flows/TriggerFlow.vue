@@ -3,9 +3,26 @@
         <el-button v-if="playgroundStore.enabled" id="run-all-button" :icon="icon.Play" class="el-button--playground" :disabled="isDisabled() || !playgroundStore.readyToStart" @click="playgroundStore.runUntilTask()">
             {{ $t("playground.run_all_tasks") }}
         </el-button>
-        <el-button v-else id="execute-button" :class="{'onboarding-glow': coreStore.guidedProperties.glowExecuteButton}" :icon="icon.LightningBolt" :type="type" :disabled="isDisabled()" @click="onClick()">
-            {{ $t("execute") }}
-        </el-button>
+        <el-dropdown 
+            v-else
+            splitButton
+            id="execute-button"
+            :class="{'onboarding-glow': coreStore.guidedProperties.glowExecuteButton}"
+            :icon="icon.LightningBolt"
+            :type="type"
+            :disabled="isDisabled()"
+            @click="onExecuteClick"
+        >
+            <el-icon><LightningBolt /></el-icon>
+            <span>{{ $t("execute") }}</span>
+            <template #dropdown>
+                <el-dropdown-menu>
+                    <el-dropdown-item @click="onClick">
+                        {{ $t("execute with inputs") }}
+                    </el-dropdown-item>
+                </el-dropdown-menu>
+            </template>
+        </el-dropdown>
         <el-dialog
             id="execute-flow-dialog"
             v-model="isOpen"
@@ -84,6 +101,9 @@
     import {useExecutionsStore} from "../../stores/executions";
     import {usePlaygroundStore} from "../../stores/playground";
     import {useFlowStore} from "../../stores/flow";
+    import {executeTask} from "../../utils/submitTask";
+    import {executeFlowBehaviours, storageKeys} from "../../utils/constants";
+
 
     export default {
         components: {
@@ -125,6 +145,48 @@
             };
         },
         methods: {
+            async onExecuteClick() {
+                if (this.$tours["guidedTour"]?.isRunning?.value) {
+                    this.onClick();
+                    return;
+                }
+
+                if (this.checkForTrigger) {
+                    this.$toast().confirm(FlowWarningDialog, () => (this.toggleModal()), true, null);
+                    return;
+                }
+
+                if (this.computedNamespace === undefined || this.computedFlowId === undefined) {
+                    this.executionsStore.loadNamespaces();
+                    this.isSelectFlowOpen = !this.isSelectFlowOpen;
+                    return;
+                }
+
+                await this.loadDefinition();
+
+                if (this.hasRequiredInputs) {
+                    this.toggleModal(true);
+                } else {
+                    await this.executeDirectly();
+                }
+            },
+            async executeDirectly() {
+                const flow = this.executionsStore.flow;
+                if (!flow || flow.disabled) {
+                    return;
+                }
+
+                const newTab = localStorage.getItem(storageKeys.EXECUTE_FLOW_BEHAVIOUR) === executeFlowBehaviours.NEW_TAB;
+                
+                await executeTask(this, flow, {}, {
+                    redirect: !this.playgroundStore.enabled,
+                    newTab: newTab,
+                    id: flow.id,
+                    namespace: flow.namespace,
+                    labels: ["system.from:ui"],
+                    nextStep: true,
+                });
+            },
             onClick() {
                 if (this.$tours["guidedTour"]?.isRunning?.value) {
                     this.$tours["guidedTour"]?.nextStep();
@@ -204,6 +266,22 @@
                     return triggerRegex.test(this.flowSource);
                 }
                 return false;
+            },
+            hasRequiredInputs() {
+                const flow = this.executionsStore.flow;
+                if (!flow || !flow.inputs || flow.inputs.length === 0) {
+                    return false;
+                }
+
+                // Check if any input is required and doesn't have a default value
+                return flow.inputs.some(input => {
+                    // Input is required if required is not explicitly false
+                    const isRequired = input.required !== false;
+                    // Input has no default if defaults is undefined or null
+                    const hasNoDefault = input.defaults === undefined || input.defaults === null;
+                    
+                    return isRequired && hasNoDefault;
+                });
             }
         },
         watch: {

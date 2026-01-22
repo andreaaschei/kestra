@@ -349,7 +349,7 @@
             condensed: true,
             hideNext: true,
             jump: true,
-            target: "#execute-button",
+            target: "#execute-button .el-button:first-child, #execute-button",
             highlightElement: ".top-bar",
             params: {...STEP_OPTIONS, placement: "bottom"},
             before: () => {

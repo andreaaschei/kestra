@@ -554,6 +554,7 @@
     },
     "evaluation lock date": "मूल्यांकन लॉक तिथि",
     "execute": "निष्पादित करें",
+    "execute with inputs": "इनपुट के साथ निष्पादित करें...",
     "execute backfill": "Backfill निष्पादित करें",
     "execute flow behaviour": "Flow निष्पादित करें",
     "execute flow now ?": "क्या आप इस flow को निष्पादित करना चाहते हैं?",

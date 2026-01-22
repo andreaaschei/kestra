@@ -554,6 +554,7 @@
     },
     "evaluation lock date": "Data de bloqueio da avaliação",
     "execute": "Executar",
+    "execute with inputs": "Executar com entradas...",
     "execute backfill": "Executar backfill",
     "execute flow behaviour": "Executar o flow",
     "execute flow now ?": "Deseja executar este flow?",

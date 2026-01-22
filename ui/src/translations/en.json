@@ -402,6 +402,7 @@
     "Total": "Total",
     "sub flow": "Subflow",
     "execute": "Execute",
+    "execute with inputs": "Execute with inputs...",
     "execute flow behaviour": "Execute the flow",
     "open in same tab": "In the same tab",
     "open in new tab": "In a new tab",
