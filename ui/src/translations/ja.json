@@ -554,6 +554,7 @@
     },
     "evaluation lock date": "評価ロック日",
     "execute": "実行",
+    "execute with inputs": "入力で実行...",
     "execute backfill": "backfillを実行",
     "execute flow behaviour": "Flowを実行",
     "execute flow now ?": "このFlowを実行しますか？",

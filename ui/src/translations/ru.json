@@ -554,6 +554,7 @@
     },
     "evaluation lock date": "Дата блокировки оценки",
     "execute": "Выполнить",
+    "execute with inputs": "Выполнить с входными данными...",
     "execute backfill": "Выполнить заполнение",
     "execute flow behaviour": "Выполнить flow",
     "execute flow now ?": "Вы хотите выполнить этот flow?",

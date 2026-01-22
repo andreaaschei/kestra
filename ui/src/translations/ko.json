@@ -554,6 +554,7 @@
     },
     "evaluation lock date": "평가 잠금 날짜",
     "execute": "실행",
+    "execute with inputs": "입력으로 실행...",
     "execute backfill": "backfill 실행",
     "execute flow behaviour": "Flow 실행",
     "execute flow now ?": "이 flow를 실행하시겠습니까?",

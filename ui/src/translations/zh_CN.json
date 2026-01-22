@@ -554,6 +554,7 @@
     },
     "evaluation lock date": "评估锁定日期",
     "execute": "执行",
+    "execute with inputs": "使用输入执行...",
     "execute backfill": "执行回填",
     "execute flow behaviour": "执行流程",
     "execute flow now ?": "是否要执行此流程？",

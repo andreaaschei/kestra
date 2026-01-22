@@ -554,6 +554,7 @@
     },
     "evaluation lock date": "Evaluationssperrdatum",
     "execute": "Ausführen",
+    "execute with inputs": "Mit Eingaben ausführen...",
     "execute backfill": "Backfill ausführen",
     "execute flow behaviour": "Den Flow ausführen",
     "execute flow now ?": "Möchten Sie diesen Flow ausführen?",
